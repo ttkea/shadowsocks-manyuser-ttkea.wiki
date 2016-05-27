@@ -16,3 +16,10 @@ SELECT port, u, d, transfer_enable, passwd, switch, enable FROM user where plan=
 
 补充：
 shadowsocks开启udp的方法  http://blog.liujason.com/archives/2944
+
+shadowsocks开启UDP方法：修改server_pool.py
+把51行，110行-112行的注释去掉
+self.udp_servers_pool = {}
+udp_server = udprelay.UDPRelay(a_config, self.dns_resolver, False)
+udp_server.add_to_loop(self.loop)
+self.udp_servers_pool.update({port: udp_server})
