@@ -8,11 +8,9 @@ Welcome to the shadowsocks-manyuser-ttkea wiki!
 这里我给出一个完美的解决方案可以实现各种类型用户的细分。重点是思路，如何操作看大家的想象力吧
 
 普通用户plan A，付费用户plan B。
-然后到pro节点的后端修改db_transfer.py，在81行
-SELECT port, u, d, transfer_enable, passwd, switch, enable FROM user后面加上where plan=’B’
-SELECT port, u, d, transfer_enable, passwd, switch, enable FROM user where plan=’B’
-如果只让那个节点自己用就改成plan c这样的
-我这里后台不能修改用户信息，只能进数据库修改
+然后到pro节点的后端修改db_transfer.py，在121行
+allow = switchrule.isTurnOn(row) and row['enable'] == 1 and row['plan'] == b and row['u'] + row['d'] < row['transfer_enable']
+
 
 补充：
 shadowsocks开启udp的方法  http://blog.liujason.com/archives/2944
