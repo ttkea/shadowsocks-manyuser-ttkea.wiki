@@ -12,6 +12,14 @@ Welcome to the shadowsocks-manyuser-ttkea wiki!
 allow = switchrule.isTurnOn(row) and row['enable'] == 1 and row['plan'] == b and row['u'] + row['d'] < row['transfer_enable']
 
 
+如何设置高级节点并仅允许高级用户连接
+1.修改ssmanyuser目录下shadowsocks文件夹中的db_transfer.py 第81行
+将cur.execute里面的的sql语句后面加上WHERE plan = 'xxx'
+比如
+cur.execute("SELECT port, u, d, transfer_enable, passwd, switch, enable FROM user WHERE plan = 'pro'")
+2.如果节点上ss已经运行,清先停止服务,然后删除这个目录里的所有.pyc文件,再启动服务即可
+
+
 补充：
 shadowsocks开启udp的方法  http://blog.liujason.com/archives/2944
 
